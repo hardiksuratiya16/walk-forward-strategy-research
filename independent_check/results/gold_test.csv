@@ -1,0 +1,13 @@
+period,strategy,trades,net,pf,random_median,p_value,buy_hold
+2010-2015 (before repo's gold data),a01_rsi_ema_vwap,26,-9494,0.62,-399,0.742,-13300
+2010-2015 (before repo's gold data),a04_rsi_ema50_vwap,14,-4181,0.7,-194,0.662,-13300
+2010-2015 (before repo's gold data),a06_rubber_band,75,4730,1.12,-509,0.387,-13300
+2010-2015 (before repo's gold data),a11_time_series_momentum,23,-1773,0.94,-2794,0.481,-13300
+2010-2015 (before repo's gold data),a09_turn_of_month,67,4990,1.09,-2192,0.391,-13300
+2010-2015 (before repo's gold data),a07_mfi_reversal,161,13386,1.14,-2008,0.272,-13300
+2016-2025 (repo period),a01_rsi_ema_vwap,64,37860,2.62,20047,0.165,309347
+2016-2025 (repo period),a04_rsi_ema50_vwap,43,24731,2.42,12479,0.205,309347
+2016-2025 (repo period),a06_rubber_band,109,6049,1.12,30537,0.874,309347
+2016-2025 (repo period),a11_time_series_momentum,27,39765,2.23,57565,0.729,309347
+2016-2025 (repo period),a09_turn_of_month,120,59669,1.73,56870,0.456,309347
+2016-2025 (repo period),a07_mfi_reversal,252,29632,1.25,61423,0.851,309347
