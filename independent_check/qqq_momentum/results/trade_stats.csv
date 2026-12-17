@@ -1,0 +1,17 @@
+window,run,trades,net,win_pct,avg_win,avg_loss,largest_win,largest_loss,median_hold,held_overnight_pct,slippage_paid,exits
+"1-minute, Nov 19 - Dec 16 2026",default,154,-4615.13,30.5,184.77,-124.29,2120.0,-2082.5,5m,3.9,308.0,{'signal': 154}
+"1-minute, Nov 19 - Dec 16 2026",best (in-sample),214,2057.93,43.5,94.88,-55.92,1186.0,-949.66,1m,0.9,428.0,"{'signal': 196, 'sl': 18}"
+"1-minute, Nov 19 - Dec 16 2026","check: tuned on 1st half, traded on 2nd half",101,-115.23,38.6,72.77,-47.64,676.0,-259.2,1m,0.0,202.0,"{'signal': 89, 'sl': 12}"
+"1-minute, Nov 19 - Dec 16 2026","default, 2nd half only",60,-1154.56,30.0,196.21,-111.58,688.0,-1004.99,10m,5.0,120.0,{'signal': 60}
+"5-minute, Nov 19 - Dec 16 2026",default,25,1481.97,44.0,481.63,-272.57,3507.5,-1410.0,45m,12.0,50.0,"{'signal': 24, 'end_of_data': 1}"
+"5-minute, Nov 19 - Dec 16 2026",best (in-sample),57,1888.63,49.1,182.15,-110.74,1332.0,-586.0,10m,3.5,114.0,"{'signal': 56, 'end_of_data': 1}"
+"5-minute, Nov 19 - Dec 16 2026","check: tuned on 1st half, traded on 2nd half",7,-1843.47,14.3,241.5,-347.49,241.5,-587.0,1h 55m,0.0,14.0,"{'signal': 5, 'sl': 1, 'end_of_data': 1}"
+"5-minute, Nov 19 - Dec 16 2026","default, 2nd half only",12,-310.15,41.7,246.07,-220.07,420.0,-444.5,1h 07m,8.3,24.0,"{'signal': 11, 'end_of_data': 1}"
+"5-minute, Sep 24 - Dec 16 2026",default,64,2370.6,37.5,451.71,-211.76,3507.5,-1410.0,55m,14.1,128.0,"{'signal': 63, 'end_of_data': 1}"
+"5-minute, Sep 24 - Dec 16 2026",best (in-sample),64,2370.6,37.5,451.71,-211.76,3507.5,-1410.0,55m,14.1,128.0,"{'signal': 63, 'end_of_data': 1}"
+"5-minute, Sep 24 - Dec 16 2026","check: tuned on 1st half, traded on 2nd half",117,-249.97,51.3,139.61,-151.34,1358.0,-1701.94,5m,0.0,234.0,"{'signal': 106, 'eod': 11}"
+"5-minute, Sep 24 - Dec 16 2026","default, 2nd half only",38,2313.8,34.2,619.71,-229.7,3507.5,-1410.0,40m,13.2,76.0,"{'signal': 37, 'end_of_data': 1}"
+"1-hour, Jan 2 - Dec 16 2026",default,24,14335.97,41.7,2222.3,-563.36,12768.0,-1213.51,1d 20h 00m,62.5,48.0,{'signal': 24}
+"1-hour, Jan 2 - Dec 16 2026",best (in-sample),24,14335.97,41.7,2222.3,-563.36,12768.0,-1213.51,1d 20h 00m,62.5,48.0,{'signal': 24}
+"1-hour, Jan 2 - Dec 16 2026","check: tuned on 1st half, traded on 2nd half",53,-5735.59,35.8,529.65,-464.68,3786.0,-1597.0,1h 00m,30.2,106.0,"{'signal': 52, 'end_of_data': 1}"
+"1-hour, Jan 2 - Dec 16 2026","default, 2nd half only",15,248.17,33.3,1342.44,-646.4,3021.0,-1450.0,1d 18h 00m,60.0,30.0,{'signal': 15}
