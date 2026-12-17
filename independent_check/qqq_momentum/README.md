@@ -80,6 +80,69 @@ Every trade, with entry and exit time, prices, holding time, P&L and running P&L
   (+$248).
 - **Holding overnight is part of the edge:** no top setting closes positions by 15:55.
 
+## Update: 5-minute bars for March to December 2026 from Robinhood
+
+Robinhood's historical-bars tool has **real 5-minute QQQ bars from Feb 23 to Dec 16, 2026**: 16,110 bars, with no
+missing days after the start. Earlier dates come back as gap-fill only (`interpolated: true`, one flat price), and so
+does every intraday bar size in January. Its 1-minute history is real only for about the last 30 days, the same limit
+as Yahoo's, so the 1-minute results above can't be extended.
+
+Robinhood's bars match Yahoo's where both exist: closes agree to the cent at the median over 4,644 bars, and 99% of
+opens are within $0.69. One open differs by $2.21 (Nov 25 12:35), which is why the same Nov 25 trade enters at $620.71
+here and at $622.92 in the Yahoo run.
+
+The scored period is **Mar 2 → Dec 16**; the first week warms up the indicators. Same 100 shares, costs and
+600-setting grid as above, with three runs:
+- **Default:** the repo's rule scaled to 5-minute bars (lookback 20, threshold 0.57%, exit MA 50).
+- **Best of 600:** chosen after seeing the whole period (in-sample).
+- **Monthly re-tune:** every month from May trades the settings that made the most over the previous two months. This
+  is the realistic version of "play with the settings".
+
+![5-minute Robinhood 2026](equity_5m_robinhood_2026.png)
+
+| Run | Settings | Trades | Win % | Net P&L | PF | Max DD | Avg win / loss | Buy & hold 100 sh |
+|---|---|---|---|---|---|---|---|---|
+| Default | 20 / 0.5661% / 50 / none | 188 | 44% | **+$10,002** | 1.38 | −$4,553 | +$440 / −$246 | +$3,990 |
+| Best of 600 (in-sample) | 40 / 0.3397% / 50 / 2×ATR | 277 | 35% | **+$11,774** | 1.35 | −$5,253 | +$464 / −$188 | +$3,990 |
+| Monthly re-tune (May–Dec) | changes monthly | 590 | 40% | **+$1,417** | 1.04 | | | −$3,031 |
+
+**Month by month:**
+
+| Month | Default trades | Default net | Best of 600 | Monthly re-tune | Buy & hold that month |
+|---|---|---|---|---|---|
+| Mar | 27 | −$2,296 | −$878 | — | −$2,178 |
+| Apr | 11 | +$3,927 | +$7,078 | — | +$8,609 |
+| May | 16 | +$3,310 | +$4,152 | +$1,237 | +$6,913 |
+| Jun | 25 | −$2,429 | −$2,535 | −$1,406 | −$139 |
+| Jul | 24 | −$334 | −$237 | −$3,472 | −$4,128 |
+| Aug | 13 | +$2,620 | +$2,640 | +$789 | +$2,854 |
+| Sep | 15 | +$1,330 | +$1,235 | +$1,963 | +$3,232 |
+| Oct | 16 | +$999 | +$531 | +$949 | −$5,207 |
+| Nov | 27 | +$3,092 | +$292 | +$1,574 | −$3,733 |
+| Dec | 14 | −$218 | −$503 | −$218 | −$2,252 |
+| **Total** | 188 | **+$10,002** | +$11,774 | +$1,417 (May–Dec) | +$3,990 (held throughout) |
+
+- **Over nine and a half months, the default 5-minute rule made +$10,002 on 100 shares**: 2.5 times buy-and-hold, with
+  a max drawdown of −$4,553. It was profitable in 6 of 10 months, including October and November, when QQQ fell.
+- **The best of 600 settings adds only ~$1,800 over the default, and that's with hindsight.** Re-tuning every month on
+  the previous two months made just +$1,417 from May on. Over the same months the default made +$8,370. Tuning chases
+  the last regime and gets whipsawed.
+- **The edge is a handful of trend days.** The five biggest winners add up to +$12,511, more than the whole net.
+  Examples: Nov 25 → Nov 30 +$3,729, and Aug 3 → Aug 5 +$3,072. The median trade lasts 1h 45m, 19% are held
+  overnight, and the average win of $440 is 1.8× the average loss of $246.
+
+Every trade of all three runs, plus the settings each month used, is in
+[TRADES_ROBINHOOD_5M.md](TRADES_ROBINHOOD_5M.md) and `results/robinhood_5m_trades.csv`.
+
+To re-run: fetch the bars with Robinhood's `get_equity_historicals` (QQQ, `5minute`, regular hours, 12-week chunks),
+then:
+
+```bash
+python independent_check/qqq_momentum/robinhood_to_csv.py <saved result files>
+python independent_check/qqq_momentum/run_robinhood_5m.py
+python independent_check/qqq_momentum/report_robinhood.py
+```
+
 ## Caveats
 
 - Four weeks of 1-minute data and twelve of 5-minute data are short samples, a single market phase (a falling one).
